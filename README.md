@@ -39,8 +39,10 @@ Prefer a **read-only** key; give write access only to the sections the agent mus
 ```
 
 or in two steps: `/plugin marketplace add mizbancloud/skills`, then `/plugin install mizbancloud@mizbancloud`.
-Claude Code asks for the API key and keeps it in its secure storage. Run `/reload-plugins`, then check the server
-with `/mcp`.
+Then enter the API key with `/plugin configure mizbancloud@mizbancloud` — Claude Code keeps it in its secure storage,
+not in a file. Run `/reload-plugins` and check the server with `/mcp`.
+
+From a shell: `claude plugin install mizbancloud --marketplace mizbancloud/skills`.
 
 ### Codex, Cursor, GitHub Copilot, Windsurf, OpenCode and other agents
 
