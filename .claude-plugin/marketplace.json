@@ -1,0 +1,18 @@
+{
+  "name": "mizbancloud",
+  "owner": {
+    "name": "MizbanCloud",
+    "url": "https://mizbancloud.com"
+  },
+  "description": "Official MizbanCloud plugin: skills and the MCP server for CDN, DNS, cloud servers, Object Storage, live streaming and VOD.",
+  "plugins": [
+    {
+      "name": "mizbancloud",
+      "source": "./plugins/mizbancloud",
+      "description": "Manage MizbanCloud from Claude Code: CDN and DNS, cloud servers, S3 Object Storage, live streaming and VOD, with safe defaults.",
+      "version": "0.2.0",
+      "category": "cloud",
+      "tags": ["cloud", "cdn", "dns", "mcp", "iran"]
+    }
+  ]
+}
