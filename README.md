@@ -30,6 +30,16 @@ irm https://raw.githubusercontent.com/mizbancloud/cli/main/install.ps1 | iex
 Then create an API key in the panel: [Profile → API keys](https://portal.mizbancloud.com/profile/api-keys/new).
 Prefer a **read-only** key; give write access only to the sections the agent must change, and set an expiry date.
 
+Save it **yourself, in your own terminal** (input is hidden; the key never goes through the agent or the chat):
+
+```sh
+mizban login            # paste the key when asked
+mizban profile show     # check
+```
+
+The CLI and the MCP server read it from `~/.mizbancloud/config.yaml`. For CI or containers set
+`MIZBANCLOUD_API_TOKEN` instead (it takes precedence).
+
 ## 2. Add it to your agent
 
 ### Claude Code (plugin: skills + MCP server)
@@ -39,8 +49,7 @@ Prefer a **read-only** key; give write access only to the sections the agent mus
 ```
 
 or in two steps: `/plugin marketplace add mizbancloud/skills`, then `/plugin install mizbancloud@mizbancloud`.
-Then enter the API key with `/plugin configure mizbancloud@mizbancloud` — Claude Code keeps it in its secure storage,
-not in a file. Run `/reload-plugins` and check the server with `/mcp`.
+Run `/reload-plugins` and check the server with `/mcp` (it uses the key saved by `mizban login`).
 
 From a shell: `claude plugin install mizbancloud --marketplace mizbancloud/skills`.
 
@@ -52,8 +61,8 @@ Skills:
 npx skills add mizbancloud/skills
 ```
 
-MCP server: add `mizban mcp` to the agent's MCP configuration with the environment variable `MIZBANCLOUD_API_TOKEN` —
-ready-to-paste snippets for every client are in the
+MCP server: add the command `mizban` with the argument `mcp` to the agent's MCP configuration (no token in the
+config needed after `mizban login`) — ready-to-paste snippets for every client are in the
 [CLI's MCP guide](https://github.com/mizbancloud/cli/blob/main/docs/mcp.md) (or run `mizban mcp --help`).
 For agents without skills support, point them to [`AGENTS.md`](AGENTS.md).
 

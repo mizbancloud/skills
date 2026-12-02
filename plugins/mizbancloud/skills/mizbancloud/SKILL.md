@@ -36,14 +36,21 @@ mizban --version
 
 Authentication: the user creates an **API key (token)** in the panel: Profile → API keys (https://portal.mizbancloud.com/profile/api-keys/new). Tokens can be limited per
 section, to one resource, to IP addresses and to an expiry date, and can be **read-only** (no changes allowed).
-Recommend a read-only token unless the task needs changes. The token is read from `MIZBANCLOUD_API_TOKEN`
-(or `mizban login --token-stdin`, stored in `~/.mizbancloud/config.yaml`).
+Recommend a read-only token unless the task needs changes.
 
-Register the MCP server in Claude Code:
+**The user saves the key themselves**, in their own terminal: `mizban login` (hidden input), checked with
+`mizban profile show`. It is stored in `~/.mizbancloud/config.yaml`, and both the CLI and the MCP server read it from
+there. Never ask the user to paste the key into the chat, and never write it into an agent config or a repository.
+`MIZBANCLOUD_API_TOKEN` (env) takes precedence — use it for CI and containers.
+
+Register the MCP server in Claude Code (no token needed in the command after `mizban login`):
 
 ```sh
-claude mcp add mizbancloud --env MIZBANCLOUD_API_TOKEN=<token> -- mizban mcp
+claude mcp add --scope user mizbancloud -- mizban mcp
 ```
+
+or install the plugin, which brings the MCP server and these skills:
+`claude plugin install mizbancloud --marketplace mizbancloud/skills`.
 
 Other clients (Codex, Cursor, VS Code/Copilot, Windsurf): see https://github.com/mizbancloud/cli/blob/main/docs/mcp.md
 or `mizban mcp --help`. Add `--read-only` to expose only read tools.

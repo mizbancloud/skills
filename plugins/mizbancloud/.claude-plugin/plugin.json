@@ -9,22 +9,22 @@
   "homepage": "https://docs.mizbancloud.com",
   "repository": "https://github.com/mizbancloud/skills",
   "license": "MIT",
-  "keywords": ["mizbancloud", "cdn", "dns", "cloud", "s3", "live-streaming", "mcp", "iran"],
-  "userConfig": {
-    "api_token": {
-      "type": "string",
-      "title": "MizbanCloud API key",
-      "description": "API key from https://portal.mizbancloud.com/profile/api-keys/new (prefer a read-only key). Stored in Claude Code's secure storage.",
-      "sensitive": true
-    }
-  },
+  "keywords": [
+    "mizbancloud",
+    "cdn",
+    "dns",
+    "cloud",
+    "s3",
+    "live-streaming",
+    "mcp",
+    "iran"
+  ],
   "mcpServers": {
     "mizbancloud": {
       "command": "mizban",
-      "args": ["mcp"],
-      "env": {
-        "MIZBANCLOUD_API_TOKEN": "${user_config.api_token}"
-      }
+      "args": [
+        "mcp"
+      ]
     }
   }
 }
